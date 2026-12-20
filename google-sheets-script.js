@@ -45,16 +45,20 @@ function doPost(e) {
 
     var data = JSON.parse(e.postData.contents || "{}");
     var timestamp = Utilities.formatDate(new Date(), "Asia/Kolkata", "dd MMM yyyy, hh:mm a");
+    var safe = function(v) {
+      var s = String(v == null ? "" : v);
+      return /^[+=@-]/.test(s) ? "'" + s : s;
+    };
 
     sheet.appendRow([
       timestamp,
-      data.name || "",
-      data.phone || "",
-      data.address || "",
+      safe(data.name),
+      safe(data.phone),
+      safe(data.address),
       data.attending === "yes" ? "Yes, gladly" : "No, with love",
       data.attending === "yes" ? (data.guests || 1) : 0,
-      Array.isArray(data.events) ? data.events.join(", ") : (data.events || ""),
-      data.wish || ""
+      Array.isArray(data.events) ? data.events.join(", ") : safe(data.events),
+      safe(data.wish)
     ]);
 
     return ContentService

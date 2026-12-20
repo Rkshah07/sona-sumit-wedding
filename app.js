@@ -1026,14 +1026,16 @@
       if (wish) lines.push(`Wish: ${wish}`);
       lastReplyText = lines.join("\n");
 
+      // Prevent Google Sheets from treating "+91..." (or =, -, @) as a formula (#ERROR!)
+      const safeCell = (val) => (/^[+=@-]/.test(val) ? `'${val}` : val);
       const payload = {
-        name,
-        phone,
-        address,
+        name: safeCell(name),
+        phone: safeCell(phone),
+        address: safeCell(address),
         attending,
         guests: attending === "yes" ? guests : 0,
         events: attending === "yes" ? selectedEvents : [],
-        wish,
+        wish: safeCell(wish),
       };
       let sendFailed = false;
 
