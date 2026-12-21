@@ -428,6 +428,7 @@
       } else {
         const cell = document.createElement("span");
         cell.className = "cal-day";
+        cell.dataset.day = String(d);
         cell.textContent = String(d);
         daysEl.appendChild(cell);
       }
@@ -445,24 +446,74 @@
       pillsEl.appendChild(pill);
     });
 
-    function positionHeart(day, redraw = false) {
+    let hasDrawnOnce = false;
+    let pulseTimer = null;
+    let captionTimer = null;
+    let danceTimers = [];
+    let isDancing = false;
+
+    function cancelDance() {
+      if (danceTimers.length) {
+        danceTimers.forEach((id) => clearTimeout(id));
+        danceTimers = [];
+      }
+      isDancing = false;
+      heartMarker.classList.remove("is-dancing");
+    }
+
+    function getDayCenter(day) {
       const target = daysEl.querySelector(`.cal-day[data-day="${day}"]`);
-      if (!target || !gridWrap) return;
+      if (!target || !gridWrap) return null;
       const wrapRect = gridWrap.getBoundingClientRect();
       const btnRect = target.getBoundingClientRect();
-      const x = btnRect.left - wrapRect.left + btnRect.width / 2 - 22;
-      const y = btnRect.top - wrapRect.top + btnRect.height / 2 - 21;
-      heartMarker.style.transform = `translate(${x}px, ${y}px) scale(1)`;
-      heartMarker.classList.add("is-ready");
+      return {
+        x: btnRect.left - wrapRect.left + btnRect.width / 2 - 22,
+        y: btnRect.top - wrapRect.top + btnRect.height / 2 - 21,
+      };
+    }
 
-      if (redraw) {
-        heartMarker.classList.remove("is-drawn");
-        void heartMarker.offsetWidth; // trigger reflow for smooth redraw
-        heartMarker.classList.add("is-drawn");
+    function moveHeartTo(day, opts = {}) {
+      const pos = getDayCenter(day);
+      if (!pos) return;
+      const { instant = false, rotate = 0, scale = 1, pulse = false } = opts;
+
+      if (instant) {
+        heartMarker.style.transition = "opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
+        heartMarker.style.transform = `translate(${pos.x}px, ${pos.y}px) rotate(${rotate}deg) scale(${scale})`;
+        heartMarker.classList.add("is-ready");
+        requestAnimationFrame(() => {
+          heartMarker.classList.add("is-drawn");
+          heartMarker.style.transition = "";
+        });
+        hasDrawnOnce = true;
+      } else {
+        heartMarker.style.transform = `translate(${pos.x}px, ${pos.y}px) rotate(${rotate}deg) scale(${scale})`;
+        heartMarker.classList.add("is-ready", "is-drawn");
+      }
+
+      if (pulse) {
+        clearTimeout(pulseTimer);
+        heartMarker.classList.remove("is-pulsing");
+        void heartMarker.offsetWidth;
+        heartMarker.classList.add("is-pulsing");
+        pulseTimer = setTimeout(() => heartMarker.classList.remove("is-pulsing"), 650);
       }
     }
 
-    function selectDay(day, eventId = null, redraw = false) {
+    function updateCaption(nextText, animate = true) {
+      if (!animate || captionEl.textContent === nextText) {
+        captionEl.textContent = nextText;
+        return;
+      }
+      clearTimeout(captionTimer);
+      captionEl.classList.add("is-swapping");
+      captionTimer = setTimeout(() => {
+        captionEl.textContent = nextText;
+        captionEl.classList.remove("is-swapping");
+      }, 170);
+    }
+
+    function highlightDayUI(day, eventId = null, animateCaption = true) {
       activeDay = day;
       const dayEvents = eventsByDay.get(day) || [];
       const chosenEv = (eventId && dayEvents.find((e) => e.id === eventId)) || dayEvents[dayEvents.length - 1] || null;
@@ -479,27 +530,353 @@
       });
       if (chosenEv) {
         const shortDate = chosenEv.fullDateLabel.replace(`, ${year}`, "");
-        captionEl.textContent = eventId || dayEvents.length === 1
+        const nextText = eventId || dayEvents.length === 1
           ? `${shortDate} — ${chosenEv.title} (${chosenEv.timeLabel})`
           : `${shortDate} — ${dayEvents.map((e) => e.title).join(" & ")}`;
+        updateCaption(nextText, animateCaption && hasDrawnOnce);
       }
-      positionHeart(day, redraw);
     }
 
-    // Draw heart gracefully when calendar enters viewport
+    function selectDay(day, eventId = null, animate = false) {
+      cancelDance();
+      highlightDayUI(day, eventId, animate);
+      moveHeartTo(day, { instant: !hasDrawnOnce, rotate: 0, scale: 1, pulse: animate });
+    }
+
+    // Playful slow "Dancing Heart" entrance across January 2027 before settling on 19!
+    function playHeartDance() {
+      cancelDance();
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduceMotion) {
+        selectDay(19, "wedding", false);
+        return;
+      }
+
+      isDancing = true;
+      heartMarker.classList.add("is-dancing");
+
+      // Step 0: draw heart gently on day 1 (Fri)
+      daysEl.querySelectorAll(".cal-day.is-event").forEach((el) => el.classList.remove("is-active"));
+      pillsEl.querySelectorAll(".cal-pill").forEach((el) => el.classList.remove("is-active"));
+      updateCaption("Dancing across January 2027...", false);
+      moveHeartTo(1, { instant: true, rotate: -10, scale: 1.04 });
+
+      // Slow, readable dance choreography across the calendar -> 17 -> 18 -> 19!
+      const hops = [
+        { delay: 950,  day: 6,  rot: 10,  scale: 1.06, pulse: false, ev: null },
+        { delay: 1900, day: 12, rot: -10, scale: 1.08, pulse: false, ev: null },
+        { delay: 2850, day: 21, rot: 9,   scale: 1.05, pulse: false, ev: null },
+        { delay: 3800, day: 17, rot: -6,  scale: 1.12, pulse: true,  ev: "haldi-home" },
+        { delay: 4950, day: 18, rot: 6,   scale: 1.12, pulse: true,  ev: "mehendi-sangeet" },
+        { delay: 6100, day: 19, rot: 0,   scale: 1.0,  pulse: true,  ev: "wedding", final: true },
+      ];
+
+      hops.forEach((h) => {
+        const id = setTimeout(() => {
+          if (!isDancing) return;
+          moveHeartTo(h.day, { rotate: h.rot, scale: h.scale, pulse: h.pulse });
+          if (h.ev) {
+            highlightDayUI(h.day, h.ev, true);
+          }
+          if (h.final) {
+            isDancing = false;
+            heartMarker.classList.remove("is-dancing");
+          }
+        }, h.delay);
+        danceTimers.push(id);
+      });
+    }
+
+    // Trigger dancing heart cleanly once the calendar scrolls into view
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          selectDay(activeDay, activeEventId, true);
+          playHeartDance();
           observer.disconnect();
         }
       },
-      { threshold: 0.35 }
+      { threshold: 0.42 }
     );
     observer.observe(gridWrap);
 
-    window.addEventListener("resize", () => positionHeart(activeDay, false));
+    // Subtle replay easter egg: tap the S&S wax seal above the calendar!
+    const calSeal = document.querySelector(".calendar-seal");
+    if (calSeal) {
+      calSeal.setAttribute("title", "Tap to replay the dancing heart");
+      calSeal.addEventListener("click", () => playHeartDance());
+    }
+
+    window.addEventListener("resize", () => moveHeartTo(activeDay, { instant: true, rotate: 0, scale: 1 }));
     addAllBtn.addEventListener("click", () => downloadICS(CFG.events, "sona-sumit-wedding-2027.ics"));
+  }
+
+  /* ───────────────────────────────────────────────────────────────
+   * 7a. INTERACTIVE ROSE-GOLD FOIL SCRATCH CARD
+   * ─────────────────────────────────────────────────────────────── */
+  function setupScratchCard() {
+    const card = document.getElementById("scratch-card");
+    const canvas = document.getElementById("scratch-canvas");
+    const sparkleCanvas = document.getElementById("scratch-sparkles");
+    const progressEl = document.getElementById("scratch-progress");
+    const actionBtn = document.getElementById("scratch-action-btn");
+    if (!card || !canvas || !sparkleCanvas) return;
+
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    const sCtx = sparkleCanvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let isDrawing = false;
+    let lastPt = null;
+    let revealed = false;
+    let moveCount = 0;
+    let particles = [];
+    let rafId = null;
+
+    function resizeAndPaint() {
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      width = Math.round(rect.width);
+      height = Math.round(rect.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      sparkleCanvas.width = width * dpr;
+      sparkleCanvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      paintFoil();
+    }
+
+    function paintFoil() {
+      revealed = false;
+      moveCount = 0;
+      card.classList.remove("is-revealed", "is-scratching");
+      progressEl.textContent = "Scratch with your finger or mouse";
+      actionBtn.textContent = "Tap to reveal";
+
+      ctx.globalCompositeOperation = "source-over";
+      ctx.clearRect(0, 0, width, height);
+
+      // Rich brushed rose-gold & champagne metallic foil gradient
+      const grad = ctx.createLinearGradient(0, 0, width, height);
+      grad.addColorStop(0.0, "#e9c4be");
+      grad.addColorStop(0.24, "#d49ca8");
+      grad.addColorStop(0.48, "#f0d4b8");
+      grad.addColorStop(0.72, "#c88ea0");
+      grad.addColorStop(1.0, "#e6c3a4");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+
+      // Subtle metallic brushed grain lines
+      for (let i = 0; i < 140; i++) {
+        const y = Math.random() * height;
+        ctx.strokeStyle = i % 2 === 0 ? "rgba(255,248,242,0.16)" : "rgba(130,66,92,0.08)";
+        ctx.lineWidth = 0.8 + Math.random() * 1.4;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y + (Math.random() - 0.5) * 4);
+        ctx.stroke();
+      }
+
+      // Fine glittering dust speckles
+      for (let i = 0; i < 190; i++) {
+        const x = Math.random() * width;
+        const y = Math.random() * height;
+        const r = 0.5 + Math.random() * 1.3;
+        ctx.fillStyle = i % 3 === 0 ? "rgba(255,255,255,0.65)" : "rgba(245,212,150,0.5)";
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Delicate inner hairline border
+      ctx.strokeStyle = "rgba(255,248,242,0.65)";
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 4]);
+      const pad = 11;
+      ctx.strokeRect(pad, pad, width - pad * 2, height - pad * 2);
+      ctx.setLineDash([]);
+
+      // Centered heart emblem & prompt
+      const cx = width / 2;
+      const cy = height / 2 - 14;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(1.05, 1.05);
+      ctx.beginPath();
+      ctx.moveTo(0, 12);
+      ctx.bezierCurveTo(-18, -2, -20, -20, -8, -20);
+      ctx.bezierCurveTo(-2, -20, 0, -14, 0, -12);
+      ctx.bezierCurveTo(0, -14, 2, -20, 8, -20);
+      ctx.bezierCurveTo(20, -20, 18, -2, 0, 12);
+      ctx.fillStyle = "rgba(255,248,250,0.88)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(138,52,96,0.45)";
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = "#5b1d42";
+      ctx.font = 'italic 600 19px "Cormorant Garamond", Georgia, serif';
+      ctx.textAlign = "center";
+      ctx.fillText("Scratch to reveal", cx, height / 2 + 24);
+
+      ctx.fillStyle = "rgba(91,29,66,0.75)";
+      ctx.font = '500 10px "DM Sans", sans-serif';
+      ctx.fillText("OUR WEDDING DATE", cx, height / 2 + 44);
+    }
+
+    function spawnSparkles(x, y, count = 6, burst = false) {
+      const colors = ["#fff8e1", "#f4c97a", "#f8b9d4", "#d98ab6", "#ffffff"];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = burst ? 1.8 + Math.random() * 4.5 : 0.6 + Math.random() * 2.0;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (burst ? 1.4 : 0.4),
+          size: burst ? 2.2 + Math.random() * 3.8 : 1.5 + Math.random() * 2.4,
+          life: 1,
+          decay: burst ? 0.014 + Math.random() * 0.012 : 0.032 + Math.random() * 0.02,
+          color: colors[Math.floor(Math.random() * colors.length)],
+        });
+      }
+      if (!rafId) animateSparkles();
+    }
+
+    function animateSparkles() {
+      sCtx.clearRect(0, 0, width, height);
+      particles = particles.filter((p) => p.life > 0);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.life -= p.decay;
+        sCtx.save();
+        sCtx.globalAlpha = Math.max(0, p.life);
+        sCtx.fillStyle = p.color;
+        sCtx.translate(p.x, p.y);
+        sCtx.rotate(p.life * 4);
+        // Tiny 4-point diamond star
+        sCtx.beginPath();
+        sCtx.moveTo(0, -p.size);
+        sCtx.lineTo(p.size * 0.45, -p.size * 0.45);
+        sCtx.lineTo(p.size, 0);
+        sCtx.lineTo(p.size * 0.45, p.size * 0.45);
+        sCtx.lineTo(0, p.size);
+        sCtx.lineTo(-p.size * 0.45, p.size * 0.45);
+        sCtx.lineTo(-p.size, 0);
+        sCtx.lineTo(-p.size * 0.45, -p.size * 0.45);
+        sCtx.closePath();
+        sCtx.fill();
+        sCtx.restore();
+      });
+      if (particles.length) {
+        rafId = requestAnimationFrame(animateSparkles);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function completeReveal() {
+      if (revealed) return;
+      revealed = true;
+      card.classList.add("is-revealed");
+      card.classList.remove("is-scratching");
+      progressEl.textContent = "Can't wait to celebrate with you!";
+      actionBtn.textContent = "Scratch again";
+      spawnSparkles(width * 0.3, height * 0.45, 22, true);
+      spawnSparkles(width * 0.5, height * 0.4, 28, true);
+      spawnSparkles(width * 0.7, height * 0.5, 22, true);
+    }
+
+    function checkProgress() {
+      if (revealed) return;
+      try {
+        const img = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let cleared = 0;
+        let total = 0;
+        const step = 32; // fast sparse pixel sample
+        for (let i = 3; i < img.length; i += 4 * step) {
+          total++;
+          if (img[i] < 128) cleared++;
+        }
+        const pct = total ? (cleared / total) * 100 : 0;
+        if (pct >= 38) completeReveal();
+      } catch (_) {}
+    }
+
+    function getPos(e) {
+      const r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+
+    function scratchTo(pt) {
+      if (revealed) return;
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 42;
+      ctx.beginPath();
+      if (lastPt) {
+        ctx.moveTo(lastPt.x, lastPt.y);
+        ctx.lineTo(pt.x, pt.y);
+      } else {
+        ctx.moveTo(pt.x, pt.y);
+        ctx.lineTo(pt.x + 0.1, pt.y + 0.1);
+      }
+      ctx.stroke();
+      lastPt = pt;
+      spawnSparkles(pt.x, pt.y, 4, false);
+      moveCount++;
+      if (moveCount % 6 === 0) checkProgress();
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (revealed) return;
+      isDrawing = true;
+      card.classList.add("is-scratching");
+      lastPt = null;
+      canvas.setPointerCapture?.(e.pointerId);
+      scratchTo(getPos(e));
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing || revealed) return;
+      scratchTo(getPos(e));
+    });
+
+    const endDraw = () => {
+      if (!isDrawing) return;
+      isDrawing = false;
+      lastPt = null;
+      checkProgress();
+    };
+    canvas.addEventListener("pointerup", endDraw);
+    canvas.addEventListener("pointercancel", endDraw);
+    canvas.addEventListener("pointerleave", endDraw);
+
+    actionBtn.addEventListener("click", () => {
+      if (revealed) {
+        paintFoil();
+      } else {
+        completeReveal();
+      }
+    });
+
+    // Paint after fonts load so the serif/sans foil label looks crisp
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(resizeAndPaint);
+    } else {
+      resizeAndPaint();
+    }
+    window.addEventListener("resize", () => {
+      if (!revealed) resizeAndPaint();
+    });
   }
 
   /* ───────────────────────────────────────────────────────────────
@@ -1232,6 +1609,7 @@
     setupOpening();
     setupInvitationLetter();
     setupCalendar();
+    setupScratchCard();
     setupCountdown();
     setupCelebrations();
     setupMoments();

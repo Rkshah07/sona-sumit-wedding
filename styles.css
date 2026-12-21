@@ -1072,21 +1072,212 @@ body:not(.locked) .hero-photo {
   padding-top: 76px;
 }
 
+/* ─── Interactive Rose-Gold Foil Scratch Card ─── */
+.scratch-wrap {
+  max-width: 390px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.scratch-eyebrow {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--plum);
+  margin-bottom: 10px;
+  letter-spacing: 0.02em;
+}
+
+.scratch-card {
+  position: relative;
+  height: 196px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--bg-cream);
+  border: 1.5px solid rgba(196, 148, 86, 0.52);
+  box-shadow:
+    0 20px 44px -18px rgba(78, 21, 55, 0.34),
+    0 6px 16px -6px rgba(184, 136, 70, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.scratch-reveal {
+  position: absolute;
+  inset: 0;
+  padding: 10px;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(247, 214, 232, 0.55), transparent 52%),
+    radial-gradient(circle at 84% 82%, rgba(219, 194, 240, 0.5), transparent 52%),
+    linear-gradient(145deg, #fffaf6 0%, #f9f0f8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scratch-reveal-inner {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(184, 136, 70, 0.42);
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 14px;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scratch-card.is-revealed .scratch-reveal-inner {
+  animation: revealBloom 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes revealBloom {
+  0% { transform: scale(0.95); }
+  55% { transform: scale(1.035); }
+  100% { transform: scale(1); }
+}
+
+.scratch-lotus {
+  width: 48px;
+  height: 22px;
+  margin-bottom: 4px;
+}
+
+.scratch-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.scratch-date-main {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 7.6vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--plum-deep);
+  letter-spacing: 0.01em;
+}
+
+.scratch-date-sub {
+  margin-top: 4px;
+  font-family: var(--font-script);
+  font-size: 1.5rem;
+  color: var(--plum-mid);
+  line-height: 1.1;
+}
+
+.scratch-venue-sub {
+  margin-top: 3px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  z-index: 3;
+  transition: opacity 0.85s var(--ease-silk);
+  touch-action: none;
+}
+
+.scratch-canvas:active {
+  cursor: grabbing;
+}
+
+.scratch-card.is-revealed .scratch-canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scratch-sparkles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.scratch-shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 24%,
+    rgba(255, 250, 240, 0.34) 48%,
+    rgba(255, 255, 255, 0.5) 52%,
+    transparent 72%
+  );
+  transform: translateX(-110%);
+  animation: foilShimmer 3.8s ease-in-out infinite;
+  transition: opacity 0.5s ease;
+}
+
+.scratch-card.is-scratching .scratch-shimmer,
+.scratch-card.is-revealed .scratch-shimmer {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes foilShimmer {
+  0%, 30% { transform: translateX(-110%); }
+  75%, 100% { transform: translateX(115%); }
+}
+
+.scratch-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 6px 0;
+}
+
+.scratch-progress {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.scratch-link-btn {
+  border: 1px solid rgba(109, 36, 78, 0.24);
+  background: rgba(255, 250, 254, 0.9);
+  color: var(--plum-deep);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-silk);
+}
+
+.scratch-link-btn:hover {
+  background: var(--plum);
+  color: #fff;
+  border-color: var(--plum);
+  transform: translateY(-1px);
+}
+
 .calendar-card {
   position: relative;
   max-width: 390px;
-  margin: 42px auto 0;
-}
-
-.calendar-seal {
-  position: absolute;
-  top: -40px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 82px;
-  height: 82px;
-  z-index: 5;
-  filter: drop-shadow(0 10px 18px rgba(78, 21, 55, 0.32));
+  margin: 54px auto 0;
 }
 
 .calendar-seal svg {
@@ -1212,18 +1403,64 @@ body:not(.locked) .hero-photo {
   pointer-events: none;
   z-index: 1;
   opacity: 0;
-  transform: translate(0, 0) scale(0.8);
-  transition: transform 0.6s var(--ease-silk), opacity 0.4s ease;
+  transform: translate(0, 0) scale(0.82);
+  will-change: transform, opacity;
+  filter: drop-shadow(0 4px 12px rgba(157, 47, 106, 0.28));
+  transition:
+    transform 0.78s cubic-bezier(0.28, 1.32, 0.48, 1),
+    opacity 0.45s var(--ease-silk);
+}
+
+.calendar-heart-marker.is-dancing {
+  filter: drop-shadow(0 8px 18px rgba(157, 47, 106, 0.36));
+  transition:
+    transform 0.82s cubic-bezier(0.32, 1.28, 0.45, 1),
+    opacity 0.45s var(--ease-silk);
+}
+
+.calendar-seal {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 82px;
+  height: 82px;
+  z-index: 5;
+  cursor: pointer;
+  filter: drop-shadow(0 10px 18px rgba(78, 21, 55, 0.32));
+  transition: transform 0.35s var(--ease-silk);
+}
+
+.calendar-seal:hover {
+  transform: translateX(-50%) scale(1.06);
 }
 
 .calendar-heart-marker.is-ready {
   opacity: 1;
 }
 
+.calendar-heart-marker svg {
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+}
+
+.calendar-heart-marker.is-pulsing svg {
+  animation: heartBeatSettle 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes heartBeatSettle {
+  0% { transform: scale(1); }
+  28% { transform: scale(1.22); }
+  58% { transform: scale(0.95); }
+  82% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
 .heart-stroke {
   stroke-dasharray: 120;
   stroke-dashoffset: 120;
-  transition: stroke-dashoffset 1s var(--ease-silk);
+  transition: stroke-dashoffset 1.15s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .calendar-heart-marker.is-drawn .heart-stroke {
@@ -1247,16 +1484,28 @@ body:not(.locked) .hero-photo {
   font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 500;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition:
+    background 0.32s var(--ease-silk),
+    color 0.32s var(--ease-silk),
+    border-color 0.32s var(--ease-silk),
+    transform 0.32s cubic-bezier(0.28, 1.32, 0.45, 1),
+    box-shadow 0.32s var(--ease-silk);
+}
+
+.cal-pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(157, 47, 106, 0.42);
 }
 
 .cal-pill.is-active {
-  background: var(--plum);
+  background: linear-gradient(135deg, #8b3167 0%, #6d244e 100%);
   color: #fff;
   border-color: var(--plum);
+  box-shadow: 0 6px 16px -6px rgba(109, 36, 78, 0.5);
+  transform: translateY(-1px);
 }
 
 .calendar-selected-caption {
@@ -1266,6 +1515,22 @@ body:not(.locked) .hero-photo {
   color: var(--plum);
   margin-bottom: 16px;
   min-height: 1.5em;
+  transition: opacity 0.28s var(--ease-silk), transform 0.36s var(--ease-silk);
+}
+
+.calendar-selected-caption.is-swapping {
+  opacity: 0;
+  transform: translateY(5px);
+}
+
+/* Smooth fade-in on attire tab swap */
+.attire-card {
+  transition: opacity 0.3s var(--ease-silk), transform 0.35s var(--ease-silk);
+}
+
+.attire-card.is-swapping {
+  opacity: 0;
+  transform: translateY(6px);
 }
 
 .text-action-btn {

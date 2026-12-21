@@ -386,6 +386,45 @@
           <div class="title-flourish" aria-hidden="true"></div>
         </div>
 
+        <!-- Interactive Rose-Gold Foil Scratch Card -->
+        <div class="scratch-wrap reveal-up" id="scratch-wrap">
+          <p class="scratch-eyebrow">A little surprise for you</p>
+          <div class="scratch-card" id="scratch-card">
+            <!-- Hidden Prize / Wedding Date Revealed Underneath -->
+            <div class="scratch-reveal" id="scratch-reveal">
+              <div class="scratch-reveal-inner">
+                <svg class="scratch-lotus" viewBox="0 0 64 28" fill="none" aria-hidden="true">
+                  <path d="M32 4C28 11 24 16 24 20C24 23.5 27.5 26 32 26C36.5 26 40 23.5 40 20C40 16 36 11 32 4Z" stroke="#b88846" stroke-width="1.3" fill="rgba(235,205,232,0.45)"/>
+                  <path d="M18 20C22 20 26 22 28 25M46 20C42 20 38 22 36 25" stroke="#b88846" stroke-width="1.1" stroke-linecap="round"/>
+                  <circle cx="32" cy="2.5" r="1.5" fill="#b88846"/>
+                </svg>
+                <p class="scratch-kicker">Our Wedding Date</p>
+                <p class="scratch-date-main">19 January 2027</p>
+                <p class="scratch-date-sub">Tuesday · Wedding / Phera</p>
+                <p class="scratch-venue-sub">Milano Hotel &amp; Banquet, Dhanbad</p>
+              </div>
+            </div>
+
+            <!-- Metallic Rose-Gold Foil Canvas -->
+            <canvas
+              id="scratch-canvas"
+              class="scratch-canvas"
+              aria-label="Scratch this rose-gold foil card to reveal the wedding date"
+            ></canvas>
+
+            <!-- Sparkle & Confetti Particle Layer -->
+            <canvas id="scratch-sparkles" class="scratch-sparkles" aria-hidden="true"></canvas>
+
+            <!-- Shimmer sheen over un-scratched foil -->
+            <div class="scratch-shimmer" id="scratch-shimmer" aria-hidden="true"></div>
+          </div>
+
+          <div class="scratch-controls">
+            <span class="scratch-progress" id="scratch-progress">Scratch with your finger or mouse</span>
+            <button type="button" class="scratch-link-btn" id="scratch-action-btn">Tap to reveal</button>
+          </div>
+        </div>
+
         <div class="calendar-card reveal-up" id="calendar-card">
           <!-- Top Royal Wax Seal -->
           <div class="calendar-seal" aria-hidden="true">
