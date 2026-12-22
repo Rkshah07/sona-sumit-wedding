@@ -101,6 +101,7 @@ window.WEDDING_CONFIG = {
       endISO: "2027-01-19T13:00:00",
       venueName: "Milano Hotel & Banquet",
       venueAddress: "Near Memco More, Hirak Road, Dhanbad, Jharkhand 826010",
+      venuePhoto: "assets/milano-hotel.jpg",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=Milano+Hotel+%26+Banquet+Near+Memco+More+Hirak+Road+Dhanbad+Jharkhand+826010",
       description: "A golden wedding-morning shower of turmeric & blooms",
       theme: "haldi", // Gold / marigold fan palette
@@ -120,6 +121,7 @@ window.WEDDING_CONFIG = {
       endISO: "2027-01-20T01:00:00",
       venueName: "Milano Hotel & Banquet",
       venueAddress: "Near Memco More, Hirak Road, Dhanbad, Jharkhand 826010",
+      venuePhoto: "assets/milano-hotel.jpg",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=Milano+Hotel+%26+Banquet+Near+Memco+More+Hirak+Road+Dhanbad+Jharkhand+826010",
       description: "Sacred vows under the mandap followed by dinner",
       theme: "wedding", // Royal plum, blush rose & lavender fan palette

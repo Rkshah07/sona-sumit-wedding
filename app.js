@@ -1211,6 +1211,7 @@
           venueName: ev.venueName,
           venueAddress: ev.venueAddress,
           venueNote: ev.venueNote || "",
+          venuePhoto: ev.venuePhoto || "",
           mapUrl: ev.mapUrl,
           events: [ev],
         });
@@ -1225,6 +1226,16 @@
       card.className = "venue-item-card reveal-up";
       card.innerHTML = `
         <span class="venue-event-tag">${tags}</span>
+        ${group.venuePhoto ? `
+          <div class="venue-real-photo-wrap">
+            <img
+              src="${group.venuePhoto}"
+              alt="${group.venueName}"
+              class="venue-real-photo"
+              loading="lazy"
+            />
+          </div>
+        ` : ""}
         <h3 class="venue-item-name">${group.venueName}</h3>
         <p class="venue-item-address">${group.venueAddress}${group.venueNote ? `<br /><em>${group.venueNote}</em>` : ""}</p>
         <a
