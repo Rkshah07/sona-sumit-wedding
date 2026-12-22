@@ -100,8 +100,8 @@ window.WEDDING_CONFIG = {
       startISO: "2027-01-19T10:00:00",
       endISO: "2027-01-19T13:00:00",
       venueName: "Milano Hotel & Banquet",
-      venueAddress: "Chanchani Colony, Belatand, Velatanr, Dhanbad, Jharkhand 826010",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=MILANO+HOTEL+%26+BANQUET+Chanchani+Colony+Belatand+Dhanbad+826010",
+      venueAddress: "Near Memco More, Hirak Road, Dhanbad, Jharkhand 826010",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=Milano+Hotel+%26+Banquet+Near+Memco+More+Hirak+Road+Dhanbad+Jharkhand+826010",
       description: "A golden wedding-morning shower of turmeric & blooms",
       theme: "haldi", // Gold / marigold fan palette
       dressCode: "Marigold Yellow, Mustard & Gold",
@@ -119,8 +119,8 @@ window.WEDDING_CONFIG = {
       startISO: "2027-01-19T19:00:00",
       endISO: "2027-01-20T01:00:00",
       venueName: "Milano Hotel & Banquet",
-      venueAddress: "Chanchani Colony, Belatand, Velatanr, Dhanbad, Jharkhand 826010",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=MILANO+HOTEL+%26+BANQUET+Chanchani+Colony+Belatand+Dhanbad+826010",
+      venueAddress: "Near Memco More, Hirak Road, Dhanbad, Jharkhand 826010",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=Milano+Hotel+%26+Banquet+Near+Memco+More+Hirak+Road+Dhanbad+Jharkhand+826010",
       description: "Sacred vows under the mandap followed by dinner",
       theme: "wedding", // Royal plum, blush rose & lavender fan palette
       dressCode: "Royal Pastels, Blush Rose & Gold",
