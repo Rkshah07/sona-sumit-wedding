@@ -143,14 +143,27 @@
   <div class="invite-stage" id="invite-stage">
 
     <!-- ═══════════════════════════════════════════════════ -->
-    <!-- 1. OPENING PEARL-CURTAIN & SATIN BOW REVEAL         -->
+    <!-- 1. OPENING TWO-PANEL SPLIT CURTAIN & SATIN BOW      -->
     <!-- ═══════════════════════════════════════════════════ -->
     <div class="opening-overlay" id="opening-overlay" role="dialog" aria-label="Wedding Invitation Opening">
-      <div class="opening-bg" style="background-image: url('assets/opening-brocade.jpg');"></div>
-      <div class="opening-sheer-veil" id="opening-sheer-veil"></div>
+      <!-- Two real splitting brocade curtain panels -->
+      <div class="opening-panel opening-panel-left" id="opening-panel-left" aria-hidden="true">
+        <div class="opening-panel-bg" style="background-image: url('assets/opening-brocade.jpg');"></div>
+        <div class="opening-sheer-veil"></div>
+        <div class="opening-panel-edge edge-right"></div>
+      </div>
+      <div class="opening-panel opening-panel-right" id="opening-panel-right" aria-hidden="true">
+        <div class="opening-panel-bg" style="background-image: url('assets/opening-brocade.jpg');"></div>
+        <div class="opening-sheer-veil"></div>
+        <div class="opening-panel-edge edge-left"></div>
+      </div>
 
       <!-- Subtle floating shimmer dots -->
       <div class="opening-sparkles" aria-hidden="true"></div>
+
+      <!-- Golden star flash & petal burst container on bow lift -->
+      <div class="opening-star-flash" id="opening-star-flash" aria-hidden="true"></div>
+      <div class="opening-burst-petals" id="opening-burst-petals" aria-hidden="true"></div>
 
       <!-- Opening Header Text -->
       <div class="opening-header" id="opening-header">
@@ -247,9 +260,9 @@
 
         <!-- Drag/Tap Hint -->
         <div class="pull-hint" id="pull-hint">
-          <span class="pull-arrow">‹</span>
-          <span>Pull the pearls</span>
-          <span class="pull-arrow">›</span>
+          <span class="pull-arrow">↑</span>
+          <span>Lift the bow</span>
+          <span class="pull-arrow">↑</span>
         </div>
       </div>
 
@@ -257,9 +270,6 @@
       <button type="button" class="skip-btn" id="skip-opening-btn">
         Skip opening
       </button>
-
-      <!-- Lavender Silk Sweep Curtain (used on reveal transition) -->
-      <div class="silk-sweep-curtain" id="silk-sweep-curtain" aria-hidden="true"></div>
     </div>
 
     <!-- ═══════════════════════════════════════════════════ -->
@@ -319,14 +329,9 @@
         </div>
 
         <div class="invitation-card-shell reveal-up" id="invitation-card-shell">
-          <!-- Warm Cream Letter Inside -->
+          <!-- Arched Warm Cream Letter Inside -->
           <div class="invitation-letter">
             <div class="letter-inner-border">
-              <div class="letter-corner lc-tl"></div>
-              <div class="letter-corner lc-tr"></div>
-              <div class="letter-corner lc-bl"></div>
-              <div class="letter-corner lc-br"></div>
-
               <p class="letter-greeting" data-bind="invitation.greeting">Dear family and friends,</p>
               <p class="letter-body" data-bind="invitation.body">
                 Come celebrate the beginning of our forever with us. We would be truly honoured to have your love and blessings as we take our seven steps together.
@@ -357,18 +362,54 @@
             </div>
           </div>
 
-          <!-- Ornate Brocade Cover Overlay (tapped/swiped to open!) -->
+          <!-- Descending Heart-Cutout Lavender Envelope Pocket (glides down on open!) -->
+          <div class="envelope-heart-pocket" id="envelope-heart-pocket" aria-hidden="true">
+            <svg viewBox="0 0 380 540" preserveAspectRatio="none" class="heart-pocket-svg">
+              <defs>
+                <linearGradient id="pocket-lav-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#a67eb0" />
+                  <stop offset="35%" stop-color="#8b5b96" />
+                  <stop offset="100%" stop-color="#693b74" />
+                </linearGradient>
+              </defs>
+              <!-- Outer rectangle with graceful heart-shaped dip cutout across the top edge -->
+              <path
+                d="M0,44 C38,44 76,20 116,24 C154,28 176,68 190,94 C204,68 226,28 264,24 C304,20 342,44 380,44 L380,540 L0,540 Z"
+                fill="url(#pocket-lav-grad)"
+              />
+              <path
+                d="M0,44 C38,44 76,20 116,24 C154,28 176,68 190,94 C204,68 226,28 264,24 C304,20 342,44 380,44"
+                fill="none"
+                stroke="rgba(255,238,248,0.65)"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+
+          <!-- Bursting Confetti Petals Container -->
+          <div class="letter-burst-petals" id="letter-burst-petals" aria-hidden="true"></div>
+
+          <!-- Ornate Arched Brocade Cover with Satin Bow -->
           <div class="invitation-cover" id="invitation-cover">
             <div class="cover-brocade" style="background-image: url('assets/opening-brocade.jpg');"></div>
             <div class="cover-tint"></div>
             <div class="cover-border"></div>
-            <button type="button" class="wax-seal-btn" id="open-letter-btn" aria-label="Tap wax seal to reveal the wedding invitation">
-              <span class="seal-pulse"></span>
-              <svg class="wax-seal-svg" viewBox="0 0 110 110" aria-hidden="true">
-                <path d="M55 7 C68 6, 78 13, 88 20 C97 27, 102 39, 102 52 C102 65, 99 78, 90 88 C80 98, 67 104, 54 103 C41 102, 29 97, 20 88 C11 79, 7 66, 8 52 C9 38, 15 26, 25 18 C35 10, 44 8, 55 7 Z" fill="url(#wax-grad)" />
-                <circle cx="55" cy="55" r="35" fill="none" stroke="rgba(255,220,236,0.45)" stroke-width="1.3" />
-                <circle cx="55" cy="55" r="30" fill="none" stroke="rgba(255,220,236,0.22)" stroke-width="0.9" stroke-dasharray="3 3" />
-                <text x="55" y="61" text-anchor="middle" fill="#ffeaf3" font-family="Great Vibes, cursive" font-size="23" letter-spacing="0.5">S&amp;S</text>
+            <button type="button" class="invite-bow-btn" id="open-letter-btn" aria-label="Tap bow to reveal the wedding invitation">
+              <span class="invite-bow-pulse"></span>
+              <svg class="invite-bow-svg" viewBox="0 0 260 175" fill="none" aria-hidden="true">
+                <g filter="url(#bow-shadow)">
+                  <path d="M122 80 C100 106, 72 134, 46 158 L64 150 L70 166 C94 140, 114 112, 130 86 Z" fill="url(#satin-loop-left)" />
+                  <path d="M138 80 C160 106, 188 134, 214 158 L196 150 L190 166 C166 140, 146 112, 130 86 Z" fill="url(#satin-loop-right)" />
+                  <path d="M120 68 C92 38, 34 34, 28 66 C24 90, 70 96, 120 78 Z" fill="url(#satin-dark)" />
+                  <path d="M140 68 C168 38, 226 34, 232 66 C236 90, 190 96, 140 78 Z" fill="url(#satin-dark)" />
+                  <path d="M124 68 C98 18, 28 20, 24 60 C20 94, 72 104, 122 80 Z" fill="url(#satin-loop-left)" />
+                  <path d="M118 71 C88 40, 42 40, 34 62" stroke="rgba(255,236,248,0.62)" stroke-width="2.6" stroke-linecap="round" opacity="0.7" />
+                  <path d="M136 68 C162 18, 232 20, 236 60 C240 94, 188 104, 138 80 Z" fill="url(#satin-loop-right)" />
+                  <path d="M142 71 C172 40, 218 40, 226 62" stroke="rgba(255,236,248,0.62)" stroke-width="2.6" stroke-linecap="round" opacity="0.7" />
+                  <rect x="112" y="53" width="36" height="36" rx="11" fill="url(#satin-main)" />
+                  <circle cx="130" cy="71" r="10" fill="url(#gold-grad)" />
+                  <circle cx="130" cy="71" r="5" fill="#fff6fa" />
+                </g>
               </svg>
               <span class="seal-hint">Tap to open</span>
             </button>

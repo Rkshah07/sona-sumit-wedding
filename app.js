@@ -216,8 +216,32 @@
   };
 
   /* ───────────────────────────────────────────────────────────────
-   * 4. OPENING PEARL-CURTAIN & SATIN BOW REVEAL
+   * 4. OPENING TWO-PANEL SPLIT CURTAIN & SATIN BOW REVEAL
    * ─────────────────────────────────────────────────────────────── */
+  function spawnBurstPetals(hostId, count = 18, palette = null, originY = "45%") {
+    const host = document.getElementById(hostId);
+    if (!host) return;
+    host.innerHTML = "";
+    const colors = palette || ["#f6c1dc", "#d677ad", "#9f467c", "#f3d7a0", "#e6c6f0"];
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement("span");
+      p.className = "burst-petal";
+      const size = 8 + Math.random() * 10;
+      p.style.width = `${size}px`;
+      p.style.height = `${size * 1.35}px`;
+      p.style.left = `${44 + Math.random() * 12}%`;
+      p.style.top = originY;
+      p.style.background = colors[i % colors.length];
+      p.style.setProperty("--dx", `${(Math.random() - 0.5) * 260}px`);
+      p.style.setProperty("--dy", `${60 + Math.random() * 280}px`);
+      p.style.setProperty("--rot", `${(Math.random() > 0.5 ? 1 : -1) * (160 + Math.random() * 240)}deg`);
+      p.style.setProperty("--dur", `${1.3 + Math.random() * 1.1}s`);
+      p.style.animationDelay = `${Math.random() * 0.25}s`;
+      host.appendChild(p);
+    }
+    setTimeout(() => { host.innerHTML = ""; }, 2900);
+  }
+
   function setupOpening() {
     const overlay = document.getElementById("opening-overlay");
     const ribbonStage = document.getElementById("ribbon-stage");
@@ -231,39 +255,40 @@
     let unlocked = false;
     let dragging = false;
     let startX = 0;
+    let startY = 0;
 
     function unlock(withMusic = true) {
       if (unlocked) return;
       unlocked = true;
       overlay.classList.add("is-opening");
+      spawnBurstPetals("opening-burst-petals", 20, ["#ffd9ea", "#d87aae", "#f5d79c", "#e4c2ef", "#b44f88"], "46%");
       if (withMusic) {
         try { AmbientMusic.start(); } catch (_) {}
       }
 
-      setTimeout(() => {
-        overlay.classList.add("is-sweeping");
-      }, 280);
-
+      // Immediately unlock scroll behind the parting drapes so Hero reveals live!
       setTimeout(() => {
         document.body.classList.remove("locked");
         window.scrollTo({ top: 0, behavior: "instant" });
-      }, 880);
+        overlay.classList.add("is-parting");
+      }, 240);
 
       setTimeout(() => {
         overlay.classList.add("is-dismissed");
         overlay.setAttribute("aria-hidden", "true");
-        // Clear inline drag transforms for clean replay
+        document.body.classList.add("opening-done");
         ribbonLeft.style.transform = "";
         ribbonRight.style.transform = "";
         bowBtn.style.transform = "";
-      }, 1520);
+      }, 1780);
     }
 
     function replay() {
       unlocked = false;
-      overlay.classList.remove("is-opening", "is-sweeping", "is-dismissed");
+      overlay.classList.remove("is-opening", "is-parting", "is-dismissed");
       overlay.setAttribute("aria-hidden", "false");
       document.body.classList.add("locked");
+      document.body.classList.remove("opening-done");
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
@@ -276,11 +301,12 @@
       });
     }
 
-    // Real-time drag to pull the pearls apart
+    // Lift up OR pull sideways to untie the bow & part the curtains!
     ribbonStage.addEventListener("pointerdown", (e) => {
       if (unlocked) return;
       dragging = true;
       startX = e.clientX;
+      startY = e.clientY;
       ribbonLeft.style.transition = "none";
       ribbonRight.style.transition = "none";
       bowBtn.style.transition = "none";
@@ -288,14 +314,15 @@
 
     window.addEventListener("pointermove", (e) => {
       if (!dragging || unlocked) return;
-      const dist = Math.abs(e.clientX - startX);
-      const clamped = Math.min(dist, 140);
+      const distX = Math.abs(e.clientX - startX);
+      const liftY = Math.max(0, startY - e.clientY);
+      const dist = Math.max(distX, liftY);
+      const clamped = Math.min(dist, 120);
       ribbonLeft.style.transform = `translate(${-clamped * 0.65}px, -50%)`;
       ribbonRight.style.transform = `translate(${clamped * 0.65}px, -50%)`;
-      const scale = Math.max(0.84, 1 - clamped / 420);
-      bowBtn.style.transform = `translateY(18px) scale(${scale})`;
+      bowBtn.style.transform = `translateY(${18 - liftY * 0.55}px) scale(${Math.max(0.86, 1 - clamped / 420)})`;
 
-      if (dist > 58) {
+      if (dist > 48) {
         dragging = false;
         ribbonLeft.style.transition = "";
         ribbonRight.style.transition = "";
@@ -317,7 +344,7 @@
   }
 
   /* ───────────────────────────────────────────────────────────────
-   * 5. OUR INVITATION — WAX SEAL ENVELOPE REVEAL
+   * 5. OUR INVITATION — ARCHED BOW -> HEART-CUTOUT POCKET REVEAL
    * ─────────────────────────────────────────────────────────────── */
   function setupInvitationLetter() {
     const shell = document.getElementById("invitation-card-shell");
@@ -327,6 +354,7 @@
 
     openBtn.addEventListener("click", () => {
       shell.classList.add("is-opened");
+      spawnBurstPetals("letter-burst-petals", 22, ["#8b3167", "#b4659e", "#e9b5d1", "#6d244e", "#d89bb8"], "44%");
     });
 
     if (resealBtn) {
