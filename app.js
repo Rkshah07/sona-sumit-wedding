@@ -365,6 +365,149 @@
   }
 
   /* ───────────────────────────────────────────────────────────────
+   * 5b. SEVEN ROUNDS, SEVEN PROMISES (सात फेरे) CAROUSEL
+   * ─────────────────────────────────────────────────────────────── */
+  function setupPromises() {
+    const track = document.getElementById("promises-track");
+    const dotsWrap = document.getElementById("phera-dots");
+    const prevBtn = document.getElementById("phera-prev");
+    const nextBtn = document.getElementById("phera-next");
+    const numEl = document.getElementById("phera-num");
+    const ringEl = document.getElementById("phera-ring-progress");
+    if (!track || !dotsWrap || !numEl || !ringEl) return;
+
+    const promises = [
+      {
+        label: "PHERA ONE",
+        title: "To provide",
+        text: "That we will keep a home of plenty, and that neither of us will want for food, health or care while the other has it to give.",
+        mantra: "ॐ इषे एकपदी भव",
+      },
+      {
+        label: "PHERA TWO",
+        title: "To grow strong",
+        text: "That we will keep each other well in body and in mind, and face what comes with our strength pooled rather than counted separately.",
+        mantra: "ॐ ऊर्जे द्विपदी भव",
+      },
+      {
+        label: "PHERA THREE",
+        title: "To prosper",
+        text: "That we will look after what we build together, and spend it as gladly on others as on ourselves.",
+        mantra: "ॐ रायस्पोषाय त्रिपदी भव",
+      },
+      {
+        label: "PHERA FOUR",
+        title: "To be happy",
+        text: "That we will make each other laugh, and that our families will always find the door open and the kettle on.",
+        mantra: "ॐ मायोभवाय चतुष्पदी भव",
+      },
+      {
+        label: "PHERA FIVE",
+        title: "To raise",
+        text: "That we will care for the generations either side of us — those who raised us, and whoever comes after.",
+        mantra: "ॐ प्रजाभ्यः पञ्चपदी भव",
+      },
+      {
+        label: "PHERA SIX",
+        title: "To keep faith",
+        text: "That through every season, the good years and the thin ones, we will stay at each other's side.",
+        mantra: "ॐ ऋतुभ्यः षट्पदी भव",
+      },
+      {
+        label: "PHERA SEVEN",
+        title: "To be friends",
+        text: "That above husband and wife, above every other thing we promise today, we will remain each other's closest friend.",
+        mantra: "ॐ सखे सप्तपदी भव",
+      },
+    ];
+
+    const CIRC = 2 * Math.PI * 66; // r = 66 -> ~414.69
+    ringEl.style.strokeDasharray = String(CIRC);
+
+    let activeIdx = 0;
+    const cardEls = [];
+    const dotEls = [];
+
+    promises.forEach((p, idx) => {
+      const card = document.createElement("article");
+      card.className = "phera-card" + (idx === 0 ? " is-active" : "");
+      card.innerHTML = `
+        <p class="phera-kicker">${p.label}</p>
+        <h3 class="phera-heading">${p.title}</h3>
+        <p class="phera-text">${p.text}</p>
+        <p class="phera-mantra">${p.mantra}</p>
+      `;
+      card.addEventListener("click", () => goTo(idx));
+      track.appendChild(card);
+      cardEls.push(card);
+
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "phera-dot" + (idx === 0 ? " is-active" : "");
+      dot.setAttribute("role", "tab");
+      dot.setAttribute("aria-label", `Show Phera ${idx + 1}: ${p.title}`);
+      dot.addEventListener("click", () => goTo(idx));
+      dotsWrap.appendChild(dot);
+      dotEls.push(dot);
+    });
+
+    function setActive(idx) {
+      if (idx === activeIdx && numEl.textContent === String(idx + 1)) return;
+      activeIdx = idx;
+      const offset = CIRC * (1 - (idx + 1) / promises.length);
+      ringEl.style.strokeDashoffset = String(offset.toFixed(2));
+
+      numEl.classList.add("is-swapping");
+      setTimeout(() => {
+        numEl.textContent = String(idx + 1);
+        numEl.classList.remove("is-swapping");
+      }, 120);
+
+      cardEls.forEach((c, i) => c.classList.toggle("is-active", i === idx));
+      dotEls.forEach((d, i) => {
+        d.classList.toggle("is-active", i === idx);
+        d.setAttribute("aria-selected", String(i === idx));
+      });
+    }
+
+    function goTo(idx) {
+      const clamped = (idx + promises.length) % promises.length;
+      const target = cardEls[clamped];
+      if (target) {
+        const left = target.offsetLeft - (track.clientWidth - target.offsetWidth) / 2;
+        track.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+      }
+      setActive(clamped);
+    }
+
+    if (prevBtn) prevBtn.addEventListener("click", () => goTo(activeIdx - 1));
+    if (nextBtn) nextBtn.addEventListener("click", () => goTo(activeIdx + 1));
+
+    // Sync ring progress while swiping/scrolling horizontally
+    let scrollTimer = null;
+    track.addEventListener("scroll", () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let best = 0;
+        let bestDist = Infinity;
+        cardEls.forEach((c, i) => {
+          const cCenter = c.offsetLeft + c.offsetWidth / 2;
+          const dist = Math.abs(cCenter - center);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = i;
+          }
+        });
+        setActive(best);
+      }, 65);
+    }, { passive: true });
+
+    // Initialize ring at 1 of 7
+    ringEl.style.strokeDashoffset = String((CIRC * (1 - 1 / promises.length)).toFixed(2));
+  }
+
+  /* ───────────────────────────────────────────────────────────────
    * 6. ICS CALENDAR EXPORT UTILITY
    * ─────────────────────────────────────────────────────────────── */
   function toICSStamp(isoLocal) {
@@ -1599,6 +1742,7 @@
     // Smart bottom jump pill
     const journey = [
       { id: "invitation", label: "Our invitation" },
+      { id: "promises", label: "Seven promises" },
       { id: "save-the-date", label: "Save the date" },
       { id: "celebrations", label: "Celebrations" },
       { id: "moments", label: "Little moments" },
@@ -1647,6 +1791,7 @@
     spawnPetals("hero-petals", 12);
     setupOpening();
     setupInvitationLetter();
+    setupPromises();
     setupCalendar();
     setupScratchCard();
     setupCountdown();

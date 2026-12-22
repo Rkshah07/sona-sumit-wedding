@@ -417,6 +417,86 @@
         </div>
       </section>
 
+      <!-- 3b. SACRED GANESHA BLESSING & SEVEN PROMISES (सात फेरे) -->
+      <section class="promises-section" id="promises">
+        <!-- Royal Burgundy-Gold Ganesha Blessing Arch -->
+        <div class="ganesha-blessing reveal-up">
+          <div class="ganesha-arch-frame">
+            <p class="blessing-shubh">॥ शुभ विवाह ॥</p>
+            <p class="blessing-pair">
+              <span class="blessing-name" data-bind="couple.brideFirst">Sona</span>
+              <span class="blessing-weds">weds</span>
+              <span class="blessing-name" data-bind="couple.groomFirst">Sumit</span>
+            </p>
+            <p class="blessing-ganesh-line" data-bind="couple.shloka">॥ श्री गणेशाय नमः ॥</p>
+            <!-- Crisp Gold Vector Ganesha Emblem (original, watermark-free) -->
+            <svg class="ganesha-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="ganesha-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f9e6b2" />
+                  <stop offset="50%" stop-color="#d7a855" />
+                  <stop offset="100%" stop-color="#a6742b" />
+                </linearGradient>
+              </defs>
+              <!-- Crown / Mukut -->
+              <path d="M46 28 C52 14, 68 14, 74 28" stroke="url(#ganesha-gold)" stroke-width="3.2" stroke-linecap="round" />
+              <circle cx="60" cy="11" r="3" fill="url(#ganesha-gold)" />
+              <path d="M40 33 H80" stroke="url(#ganesha-gold)" stroke-width="2.4" stroke-linecap="round" />
+              <!-- Tilak -->
+              <path d="M55 38 Q60 44 65 38" stroke="url(#ganesha-gold)" stroke-width="2" stroke-linecap="round" />
+              <circle cx="60" cy="44" r="2.2" fill="url(#ganesha-gold)" />
+              <!-- Left & Right Ears -->
+              <path d="M44 42 C24 38, 16 62, 34 74 C38 76, 43 74, 46 68" stroke="url(#ganesha-gold)" stroke-width="3" stroke-linecap="round" />
+              <path d="M76 42 C96 38, 104 62, 86 74 C82 76, 77 74, 74 68" stroke="url(#ganesha-gold)" stroke-width="3" stroke-linecap="round" />
+              <!-- Forehead & Graceful Trunk -->
+              <path d="M44 42 C48 56, 70 54, 66 72 C62 88, 46 92, 50 103 C53 111, 66 112, 71 104 C74 99, 71 93, 66 94" stroke="url(#ganesha-gold)" stroke-width="4" stroke-linecap="round" />
+              <!-- Subtle Tusk & Belly Curve -->
+              <path d="M68 62 C76 62, 80 68, 77 74" stroke="url(#ganesha-gold)" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M44 82 C36 90, 38 104, 52 108" stroke="url(#ganesha-gold)" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+              <circle cx="52" cy="52" r="2" fill="url(#ganesha-gold)" />
+              <circle cx="68" cy="52" r="2" fill="url(#ganesha-gold)" />
+            </svg>
+            <p class="blessing-shloka">
+              वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br />
+              निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥
+            </p>
+          </div>
+        </div>
+
+        <!-- Seven Rounds, Seven Promises Interactive Carousel -->
+        <div class="promises-inner">
+          <div class="promises-header reveal-up">
+            <p class="promises-deva">सात फेरे</p>
+            <h2 class="promises-title">Seven rounds,<br />seven promises</h2>
+          </div>
+
+          <!-- Circular Sacred Progress Ring -->
+          <div class="phera-ring-wrap reveal-up" aria-hidden="true">
+            <svg class="phera-ring-svg" viewBox="0 0 160 160">
+              <circle class="ring-track" cx="80" cy="80" r="66" />
+              <circle class="ring-progress" id="phera-ring-progress" cx="80" cy="80" r="66" />
+            </svg>
+            <div class="phera-ring-center">
+              <span class="phera-flame" aria-hidden="true"></span>
+              <span class="phera-num" id="phera-num">1</span>
+              <span class="phera-of">OF SEVEN</span>
+            </div>
+          </div>
+
+          <!-- Swipeable Horizontal Cards Track -->
+          <div class="promises-track-wrap">
+            <div class="promises-track" id="promises-track" role="region" aria-label="Seven wedding phera promises"></div>
+          </div>
+
+          <!-- Controls: Prev / 7 Dots / Next -->
+          <div class="promises-controls">
+            <button type="button" class="phera-nav-btn" id="phera-prev" aria-label="Previous promise">‹</button>
+            <div class="phera-dots" id="phera-dots" role="tablist" aria-label="Select phera promise"></div>
+            <button type="button" class="phera-nav-btn" id="phera-next" aria-label="Next promise">›</button>
+          </div>
+        </div>
+      </section>
+
       <!-- 4. SAVE THE DATE (Interactive Calendar Card) -->
       <section class="section calendar-section" id="save-the-date">
         <div class="section-heading reveal-up">
@@ -824,6 +904,7 @@
         <ul class="menu-links">
           <li><a href="#hero">Welcome</a></li>
           <li><a href="#invitation">Our invitation</a></li>
+          <li><a href="#promises">Seven promises</a></li>
           <li><a href="#save-the-date">Save the date</a></li>
           <li><a href="#celebrations">The celebrations</a></li>
           <li><a href="#moments">Little moments</a></li>

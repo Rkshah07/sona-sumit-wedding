@@ -1243,6 +1243,342 @@ body:not(.locked) .hero-photo {
 }
 
 /* ══════════════════════════════════════════════════════════════════
+   3b. SACRED GANESHA BLESSING & SEVEN PROMISES (सात फेरे)
+   ══════════════════════════════════════════════════════════════════ */
+.promises-section {
+  position: relative;
+  padding: 58px 0 96px;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(168, 72, 114, 0.24), transparent 52%),
+    radial-gradient(circle at 50% 72%, rgba(212, 152, 74, 0.14), transparent 54%),
+    linear-gradient(180deg, #4b1530 0%, #341122 48%, #290e1c 100%);
+  color: #f9eff4;
+  overflow: hidden;
+}
+
+/* Ganesha Blessing Card */
+.ganesha-blessing {
+  padding: 0 22px 44px;
+  text-align: center;
+}
+
+.ganesha-arch-frame {
+  max-width: 390px;
+  margin: 0 auto;
+  padding: 34px 20px 28px;
+  border: 1px solid rgba(226, 184, 108, 0.44);
+  border-radius: 170px 170px 22px 22px;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(212, 162, 82, 0.14), transparent 62%),
+    linear-gradient(180deg, rgba(96, 22, 54, 0.56) 0%, rgba(56, 14, 34, 0.68) 100%);
+  box-shadow: 0 22px 50px -18px rgba(0, 0, 0, 0.52);
+  position: relative;
+}
+
+.ganesha-arch-frame::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 160px 160px 16px 16px;
+  border: 1px solid rgba(226, 184, 108, 0.2);
+  pointer-events: none;
+}
+
+.blessing-shubh {
+  font-family: var(--font-deva);
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  color: rgba(242, 208, 138, 0.82);
+  margin-bottom: 10px;
+}
+
+.blessing-pair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 12px;
+}
+
+.blessing-name {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #f6e0ae;
+  line-height: 1.15;
+}
+
+.blessing-weds {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: rgba(235, 198, 128, 0.72);
+  padding: 2px 0;
+}
+
+.blessing-ganesh-line {
+  font-family: var(--font-deva);
+  font-size: 0.94rem;
+  color: #f7e6bf;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.ganesha-svg {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 12px;
+  display: block;
+  filter: drop-shadow(0 0 18px rgba(232, 186, 98, 0.42));
+}
+
+.blessing-shloka {
+  font-family: var(--font-deva);
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.72;
+  color: rgba(250, 236, 212, 0.88);
+}
+
+/* Seven Promises Section */
+.promises-inner {
+  text-align: center;
+}
+
+.promises-header {
+  padding: 0 22px;
+  margin-bottom: 22px;
+}
+
+.promises-deva {
+  font-family: var(--font-deva);
+  font-size: 0.86rem;
+  letter-spacing: 0.18em;
+  color: #dfb96d;
+  margin-bottom: 8px;
+}
+
+.promises-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 8.6vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: #fff5f9;
+}
+
+/* Circular Sacred Agni Progress Ring */
+.phera-ring-wrap {
+  position: relative;
+  width: 146px;
+  height: 146px;
+  margin: 0 auto 28px;
+}
+
+.phera-ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-track {
+  fill: none;
+  stroke: rgba(223, 185, 109, 0.22);
+  stroke-width: 2.5;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: #e9c474;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-dasharray: 414.69;
+  stroke-dashoffset: 355.45;
+  filter: drop-shadow(0 0 8px rgba(233, 196, 116, 0.45));
+  transition: stroke-dashoffset 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.phera-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.phera-flame {
+  width: 18px;
+  height: 22px;
+  margin-bottom: 2px;
+  border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%;
+  background: radial-gradient(circle at 50% 62%, #fff8d6 0%, #f7b742 52%, #b85b18 96%);
+  box-shadow: 0 0 18px rgba(247, 183, 66, 0.72), 0 0 32px rgba(247, 183, 66, 0.32);
+  animation: flameFlicker 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes flameFlicker {
+  from { transform: scale(0.95) rotate(-2deg); opacity: 0.92; }
+  to { transform: scale(1.06) rotate(2deg); opacity: 1; }
+}
+
+.phera-num {
+  font-family: var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 2.45rem;
+  font-weight: 500;
+  line-height: 1;
+  color: #fff6fa;
+  transition: transform 0.35s var(--ease-silk), opacity 0.25s ease;
+}
+
+.phera-num.is-swapping {
+  transform: scale(0.8);
+  opacity: 0.3;
+}
+
+.phera-of {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: rgba(245, 224, 188, 0.7);
+  margin-top: 4px;
+}
+
+/* Swipeable Cards Track */
+.promises-track-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.promises-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 6px 26px 14px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.promises-track::-webkit-scrollbar {
+  display: none;
+}
+
+.phera-card {
+  flex: 0 0 calc(100% - 54px);
+  max-width: 318px;
+  scroll-snap-align: center;
+  text-align: left;
+  padding: 24px 22px 22px;
+  border-radius: 8px;
+  border: 1px solid rgba(223, 185, 109, 0.38);
+  background: linear-gradient(155deg, rgba(84, 34, 52, 0.88) 0%, rgba(48, 19, 32, 0.94) 100%);
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.4s ease, transform 0.4s var(--ease-silk), opacity 0.4s ease;
+  opacity: 0.62;
+  transform: scale(0.96);
+  cursor: pointer;
+}
+
+.phera-card.is-active {
+  opacity: 1;
+  transform: scale(1);
+  border-color: rgba(235, 198, 122, 0.82);
+}
+
+.phera-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e4be73;
+  margin-bottom: 10px;
+}
+
+.phera-heading {
+  font-family: var(--font-serif);
+  font-size: 1.68rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #fff5f8;
+  margin-bottom: 12px;
+}
+
+.phera-text {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  line-height: 1.56;
+  color: rgba(246, 232, 238, 0.88);
+  margin-bottom: 16px;
+}
+
+.phera-mantra {
+  font-family: var(--font-deva);
+  font-size: 0.94rem;
+  color: #e6c278;
+  letter-spacing: 0.02em;
+}
+
+/* Controls Row */
+.promises-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 10px;
+  padding: 0 22px;
+}
+
+.phera-nav-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 184, 108, 0.44);
+  background: rgba(255, 245, 230, 0.06);
+  color: #f3d79e;
+  font-size: 1.25rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.phera-nav-btn:hover {
+  background: rgba(226, 184, 108, 0.22);
+  transform: scale(1.06);
+}
+
+.phera-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.phera-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(235, 198, 122, 0.3);
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.35s var(--ease-silk), background 0.35s ease;
+}
+
+.phera-dot.is-active {
+  width: 22px;
+  background: #e9c474;
+}
+
+/* ══════════════════════════════════════════════════════════════════
    4. SAVE THE DATE — INTERACTIVE CALENDAR
    ══════════════════════════════════════════════════════════════════ */
 .calendar-section {
