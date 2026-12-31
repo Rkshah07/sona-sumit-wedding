@@ -3250,7 +3250,26 @@ body:not(.locked) .hero-photo {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.05rem;
-  color: rgba(255, 236, 246, 0.88);
+  color: rgba(255, 236, 246, 0.92);
+}
+
+.rsvp-arrange-note {
+  margin: 8px auto 0;
+  max-width: 310px;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(255, 244, 250, 0.92);
+}
+
+.rsvp-arrange-hi {
+  display: block;
+  margin-top: 4px;
+  font-family: "Hind", "Noto Sans Devanagari", sans-serif;
+  font-size: 0.84rem;
+  font-weight: 400;
+  color: rgba(255, 236, 246, 0.86);
 }
 
 .rsvp-card {
