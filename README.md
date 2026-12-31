@@ -7,10 +7,10 @@ An interactive, mobile-first luxury Indian wedding invitation website built with
 - **Bride's Parents:** Basanti Devi & Om Prakash Gupta
 - **Groom's Parents:** Neelu Devi & Ashok Prakash
 - **Celebrations (Dhanbad, Jharkhand):**
-  - **Haldi** — Sunday, 17 January 2027 · 11:00 am — *Etwari Nagar, Telipara, Hirapur, Dhanbad* *(home ceremonies)*
-  - **Mehendi & Sangeet** — Monday, 18 January 2027 · 6:00 pm — *Etwari Nagar, Telipara, Hirapur, Dhanbad* *(home ceremonies)*
-  - **Haldi (Morning)** — Tuesday, 19 January 2027 · 10:00 am — *Milano Hotel & Banquet, Near Memco More, Hirak Road, Dhanbad, Jharkhand 826010*
-  - **Wedding / Phera** — Tuesday, 19 January 2027 · 7:00 pm — *Milano Hotel & Banquet, Near Memco More, Hirak Road, Dhanbad, Jharkhand 826010*
+  - **Haldi & Mandapachhadan (हल्दी एवं मण्डपाच्छादन)** — Sunday, 17 January 2027 · 11:00 am — *Etwari Nagar, Telipara, Hirapur, Dhanbad* *(home ceremonies)*
+  - **Mehendi & Sangeet (मेहंदी एवं संगीत)** — Monday, 18 January 2027 · 6:00 pm — *Etwari Nagar, Telipara, Hirapur, Dhanbad* *(home ceremonies)*
+  - **Haldi / Morning (हल्दी - सुबह)** — Tuesday, 19 January 2027 · 10:00 am — *Milano Hotel & Banquet, Near Memco More, Hirak Road, Dhanbad, Jharkhand 826010*
+  - **Wedding / Phera (शुभ विवाह / फेरे)** — Tuesday, 19 January 2027 · 7:00 pm — *Milano Hotel & Banquet, Near Memco More, Hirak Road, Dhanbad, Jharkhand 826010*
 
 ## How to Update Venues, Timings & RSVP
 Open **[wedding-data.js](wedding-data.js)** in any text editor and update the values inside quotes:

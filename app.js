@@ -671,15 +671,15 @@
       }
     }
 
-    function updateCaption(nextText, animate = true) {
-      if (!animate || captionEl.textContent === nextText) {
-        captionEl.textContent = nextText;
+    function updateCaption(nextHtml, animate = true) {
+      if (!animate || captionEl.innerHTML === nextHtml) {
+        captionEl.innerHTML = nextHtml;
         return;
       }
       clearTimeout(captionTimer);
       captionEl.classList.add("is-swapping");
       captionTimer = setTimeout(() => {
-        captionEl.textContent = nextText;
+        captionEl.innerHTML = nextHtml;
         captionEl.classList.remove("is-swapping");
       }, 170);
     }
@@ -701,10 +701,16 @@
       });
       if (chosenEv) {
         const shortDate = chosenEv.fullDateLabel.replace(`, ${year}`, "");
-        const nextText = eventId || dayEvents.length === 1
+        const mainText = eventId || dayEvents.length === 1
           ? `${shortDate} — ${chosenEv.title} (${chosenEv.timeLabel})`
           : `${shortDate} — ${dayEvents.map((e) => e.title).join(" & ")}`;
-        updateCaption(nextText, animateCaption && hasDrawnOnce);
+        const hiText = eventId || dayEvents.length === 1
+          ? (chosenEv.titleHi || "")
+          : dayEvents.map((e) => e.titleHi).filter(Boolean).join(" · ");
+        const nextHtml = hiText
+          ? `${mainText}<span class="cal-caption-hi">${hiText}</span>`
+          : mainText;
+        updateCaption(nextHtml, animateCaption && hasDrawnOnce);
       }
     }
 
@@ -1184,6 +1190,7 @@
           ${buildFanSVG(ev.theme, idx)}
         </div>
         <h3 class="event-title-script">${ev.title}</h3>
+        ${ev.titleHi ? `<p class="event-title-hi">${ev.titleHi}</p>` : ""}
         <p class="event-datetime">${ev.dateLabel} · ${ev.timeLabel}</p>
         <p class="event-venue-badge">
           <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true">
@@ -1430,6 +1437,7 @@
 
       cardEl.innerHTML = `
         <h3 class="attire-card-title">${ev.shortTitle}</h3>
+        ${ev.titleHi ? `<p class="attire-card-hi">${ev.titleHi}</p>` : ""}
         <p class="attire-card-dress">${ev.dressCode}</p>
         <div class="attire-swatches">
           ${ev.swatchColors.map((c) => `<span class="swatch-dot" style="background:${c};" title="${c}"></span>`).join("")}
@@ -1477,8 +1485,11 @@
 
     grouped.forEach((group) => {
       const tags = group.events
-        .map((ev) => `${ev.title} · ${ev.dateLabel.split(" · ")[0]} · ${ev.timeLabel}`)
-        .join("<br />");
+        .map((ev) => {
+          const hiLine = ev.titleHi ? `<span class="venue-event-hi">${ev.titleHi}</span>` : "";
+          return `<span class="venue-event-line"><span class="venue-event-en">${ev.title} · ${ev.dateLabel.split(" · ")[0]} · ${ev.timeLabel}</span>${hiLine}</span>`;
+        })
+        .join("");
       const card = document.createElement("div");
       card.className = "venue-item-card reveal-up";
       card.innerHTML = `
@@ -1589,7 +1600,10 @@
       label.innerHTML = `
         <span class="check-left">
           <input type="checkbox" name="events" value="${ev.title} (${ev.dateLabel})" checked />
-          <span class="check-title">${ev.title}</span>
+          <span class="check-text">
+            <span class="check-title">${ev.title}</span>
+            ${ev.titleHi ? `<span class="check-hi">${ev.titleHi}</span>` : ""}
+          </span>
         </span>
         <span class="check-date">${ev.dateLabel}</span>
       `;
