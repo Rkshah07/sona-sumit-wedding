@@ -646,7 +646,7 @@
         <div class="events-timeline" id="events-timeline"></div>
       </section>
 
-      <!-- 6. LITTLE MOMENTS (Draped Silk Curtain Photo Reveals) -->
+      <!-- 6. LITTLE MOMENTS (Scrollable Photo Reel + Draped Silk Curtain Reveals) -->
       <section class="section moments-section" id="moments">
         <div class="section-heading reveal-up">
           <h2 class="section-title">
@@ -654,6 +654,19 @@
             <span class="title-script">moments</span>
           </h2>
           <div class="title-flourish" aria-hidden="true"></div>
+        </div>
+
+        <!-- Horizontal Scrollable Photo Carousel with Scroll Buttons -->
+        <div class="photo-reel-wrap reveal-up" id="photo-reel-wrap">
+          <div class="photo-reel-viewport">
+            <button type="button" class="reel-arrow reel-prev" id="reel-prev" aria-label="Previous photo">‹</button>
+            <div class="photo-reel-track" id="photo-reel-track" role="region" aria-label="Swipe or click arrows to scroll wedding photos"></div>
+            <button type="button" class="reel-arrow reel-next" id="reel-next" aria-label="Next photo">›</button>
+          </div>
+          <div class="reel-controls">
+            <span class="reel-counter" id="reel-counter">1 / 3</span>
+            <div class="reel-dots" id="reel-dots" role="tablist" aria-label="Select photo"></div>
+          </div>
         </div>
 
         <div class="moments-grid" id="moments-grid"></div>

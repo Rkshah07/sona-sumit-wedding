@@ -130,6 +130,28 @@ window.WEDDING_CONFIG = {
     },
   ],
 
+  // Scrollable Photo Reel with Prev/Next Buttons (inside Little Moments)
+  scrollPhotos: [
+    {
+      image: "assets/couple-proposal.jpg",
+      caption: "A moment to remember",
+      alt: "Sumit Prakash kneeling with a flower bouquet for Sona Gupta",
+      objectPosition: "center 26%",
+    },
+    {
+      image: "assets/couple-studio.jpg",
+      caption: "Forever yours",
+      alt: "Sumit and Sona smiling together in a studio portrait",
+      objectPosition: "center 18%",
+    },
+    {
+      image: "assets/sona-saree.jpg",
+      caption: "Radiant in silk",
+      alt: "Sona Gupta portrait in a pink and gold Banarasi silk saree",
+      objectPosition: "center 18%",
+    },
+  ],
+
   // Little Moments gallery cards (uses your real couple photos + curated bridal details)
   moments: [
     {

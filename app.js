@@ -1266,8 +1266,93 @@
   }
 
   /* ───────────────────────────────────────────────────────────────
-   * 9. LITTLE MOMENTS — DRAPED CURTAIN REVEALS
+   * 9. LITTLE MOMENTS — SCROLL PHOTO REEL + DRAPED CURTAIN REVEALS
    * ─────────────────────────────────────────────────────────────── */
+  function setupPhotoReel() {
+    const track = document.getElementById("photo-reel-track");
+    const dotsWrap = document.getElementById("reel-dots");
+    const prevBtn = document.getElementById("reel-prev");
+    const nextBtn = document.getElementById("reel-next");
+    const counterEl = document.getElementById("reel-counter");
+    const items = CFG.scrollPhotos || [];
+    if (!track || !dotsWrap || !items.length) return;
+
+    let activeIdx = 0;
+    const slides = [];
+    const dots = [];
+
+    items.forEach((item, idx) => {
+      const fig = document.createElement("figure");
+      fig.className = "reel-slide" + (idx === 0 ? " is-active" : "");
+      fig.innerHTML = `
+        <div class="reel-frame">
+          <img
+            src="${item.image}"
+            alt="${item.alt || item.caption}"
+            class="reel-photo"
+            style="object-position: ${item.objectPosition || "center 20%"};"
+            loading="lazy"
+          />
+        </div>
+        <figcaption class="reel-caption">${item.caption}</figcaption>
+      `;
+      track.appendChild(fig);
+      slides.push(fig);
+
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "reel-dot" + (idx === 0 ? " is-active" : "");
+      dot.setAttribute("role", "tab");
+      dot.setAttribute("aria-label", `Show photo ${idx + 1}: ${item.caption}`);
+      dot.addEventListener("click", () => goTo(idx));
+      dotsWrap.appendChild(dot);
+      dots.push(dot);
+    });
+
+    function setActive(idx) {
+      activeIdx = idx;
+      slides.forEach((s, i) => s.classList.toggle("is-active", i === idx));
+      dots.forEach((d, i) => {
+        d.classList.toggle("is-active", i === idx);
+        d.setAttribute("aria-selected", String(i === idx));
+      });
+      if (counterEl) counterEl.textContent = `${idx + 1} / ${items.length}`;
+    }
+
+    function goTo(idx) {
+      const next = (idx + items.length) % items.length;
+      const target = slides[next];
+      if (target) {
+        const left = target.offsetLeft - (track.clientWidth - target.offsetWidth) / 2;
+        track.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+      }
+      setActive(next);
+    }
+
+    if (prevBtn) prevBtn.addEventListener("click", () => goTo(activeIdx - 1));
+    if (nextBtn) nextBtn.addEventListener("click", () => goTo(activeIdx + 1));
+
+    let timer = null;
+    track.addEventListener("scroll", () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let best = 0;
+        let bestDist = Infinity;
+        slides.forEach((s, i) => {
+          const dist = Math.abs((s.offsetLeft + s.offsetWidth / 2) - center);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = i;
+          }
+        });
+        setActive(best);
+      }, 65);
+    }, { passive: true });
+
+    setActive(0);
+  }
+
   function setupMoments() {
     const grid = document.getElementById("moments-grid");
     if (!grid) return;
@@ -1796,6 +1881,7 @@
     setupScratchCard();
     setupCountdown();
     setupCelebrations();
+    setupPhotoReel();
     setupMoments();
     setupAttire();
     setupVenues();
