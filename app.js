@@ -373,10 +373,10 @@
         titleScript: "निमंत्रण",
         greeting: "प्रिय परिवार एवं मित्रगण,",
         body: "आइए, हमारे जीवन के इस नए सफर की शुरुआत के साक्षी बनें। सात फेरों के इस पावन बंधन में आपका स्नेह और आशीर्वाद हमारे लिए अनमोल होगा।",
-        brideFull: "सोना गुप्ता",
-        brideParents: "सुपुत्री: बसंती देवी एवं ओम प्रकाश गुप्ता",
-        groomFull: "सुमित प्रकाश",
-        groomParents: "सुपुत्र: नीलू देवी एवं अशोक प्रकाश",
+        brideFull: "आयु० सोना गुप्ता",
+        brideParents: "सुपुत्री: श्री ओम प्रकाश गुप्ता<br />एवं श्रीमती बसंती देवी",
+        groomFull: "चि० सुमित प्रकाश",
+        groomParents: "सुपुत्र: श्री अशोक प्रकाश<br />एवं श्रीमती नीलू देवी",
         closing: "सप्रेम,",
         signedBy: "दोनों परिवार",
         closeLabel: "लिफ़ाफ़ा बंद करें",
@@ -394,16 +394,30 @@
       if (tSans) tSans.textContent = d.titleSans;
       if (tScript) tScript.textContent = d.titleScript;
 
-      const setBind = (sel, val) => {
+      const ganeshBanner = document.getElementById("letter-ganesh-banner");
+      const brideRole = document.getElementById("bride-role-tag");
+      const groomRole = document.getElementById("groom-role-tag");
+      const brideCity = document.getElementById("bride-city-tag");
+      const groomCity = document.getElementById("groom-city-tag");
+      const divAmp = document.getElementById("family-divider-amp");
+
+      [ganeshBanner, brideRole, groomRole, brideCity, groomCity].forEach((el) => {
+        if (el) el.classList.toggle("hidden", !isHi);
+      });
+      if (divAmp) divAmp.textContent = isHi ? "S & S" : "&";
+
+      const setBind = (sel, val, html = false) => {
         const el = letter && letter.querySelector(sel);
-        if (el) el.textContent = val;
+        if (!el) return;
+        if (html) el.innerHTML = val;
+        else el.textContent = val;
       };
       setBind('[data-bind="invitation.greeting"]', d.greeting);
       setBind('[data-bind="invitation.body"]', d.body);
       setBind('[data-bind="couple.brideFull"]', d.brideFull);
-      setBind('[data-bind="couple.brideParents"]', d.brideParents);
+      setBind('[data-bind="couple.brideParents"]', d.brideParents, true);
       setBind('[data-bind="couple.groomFull"]', d.groomFull);
-      setBind('[data-bind="couple.groomParents"]', d.groomParents);
+      setBind('[data-bind="couple.groomParents"]', d.groomParents, true);
       setBind('[data-bind="invitation.closing"]', d.closing);
       setBind('[data-bind="invitation.signedBy"]', d.signedBy);
       if (resealBtn) resealBtn.textContent = d.closeLabel;
