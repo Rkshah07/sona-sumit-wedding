@@ -1064,23 +1064,36 @@ body:not(.locked) .hero-photo {
 
 .family-role-tag {
   display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #a97328;
+  margin-bottom: 3px;
+}
+
+.invitation-letter.is-hi .family-role-tag {
   font-family: "Hind", "Noto Sans Devanagari", sans-serif;
   font-size: 0.74rem;
-  font-weight: 600;
   letter-spacing: 0.04em;
-  color: #a97328;
-  margin-bottom: 2px;
 }
 
 .family-city {
-  font-family: "Hind", "Noto Sans Devanagari", sans-serif;
-  font-size: 0.78rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
   font-weight: 500;
+  letter-spacing: 0.02em;
   color: var(--plum-mid);
   margin-top: 4px;
 }
 
-.invitation-letter.is-hi .letter-families {
+.invitation-letter.is-hi .family-city {
+  font-family: "Hind", "Noto Sans Devanagari", sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0;
+}
+
+.invitation-letter .letter-families {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1090,7 +1103,7 @@ body:not(.locked) .hero-photo {
   border-bottom: none;
 }
 
-.invitation-letter.is-hi .family-col {
+.invitation-letter .family-col {
   width: 100%;
   padding: 14px 12px;
   background: rgba(255, 251, 245, 0.96);
@@ -1099,30 +1112,57 @@ body:not(.locked) .hero-photo {
   box-shadow: 0 6px 18px -12px rgba(78, 21, 55, 0.25);
 }
 
-.invitation-letter.is-hi .family-divider {
+.invitation-letter .family-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: -2px 0;
+  position: relative;
+}
+
+.family-couple-medallion {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin: -2px 0;
+  z-index: 2;
 }
 
-.invitation-letter.is-hi .divider-line {
-  width: 46px;
-  height: 1px;
+.couple-circle-ring {
+  width: 96px;
+  height: 96px;
+  padding: 3px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f3d79e 0%, #c8944c 48%, #9f487a 100%);
+  box-shadow: 0 10px 22px -10px rgba(78, 21, 55, 0.42), 0 0 0 3px #fffaf4;
 }
 
-.invitation-letter.is-hi .divider-amp {
+.couple-circle-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 23%;
+  display: block;
+}
+
+.invitation-letter .divider-amp {
+  position: relative;
+  z-index: 3;
+  margin-top: -12px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 3px 12px;
+  padding: 3px 14px;
   border-radius: 999px;
   background: linear-gradient(180deg, #fffaf0 0%, #f3e4cf 100%);
-  border: 1px solid rgba(184, 136, 70, 0.48);
+  border: 1px solid rgba(184, 136, 70, 0.56);
+  box-shadow: 0 4px 10px -4px rgba(78, 21, 55, 0.28);
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--plum-deep);

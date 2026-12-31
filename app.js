@@ -360,10 +360,14 @@
         titleScript: "invitation",
         greeting: CFG.invitation.greeting,
         body: CFG.invitation.body,
+        brideRole: "BRIDE",
         brideFull: CFG.couple.brideFull,
-        brideParents: CFG.couple.brideParents,
+        brideParents: "Daughter of Mr. Om Prakash Gupta<br />&amp; Mrs. Basanti Devi",
+        brideCity: "Hirapur, Dhanbad",
+        groomRole: "GROOM",
         groomFull: CFG.couple.groomFull,
-        groomParents: CFG.couple.groomParents,
+        groomParents: "Son of Mr. Ashok Prakash<br />&amp; Mrs. Neelu Devi",
+        groomCity: "Bairiya, Daltonganj",
         closing: CFG.invitation.closing,
         signedBy: CFG.invitation.signedBy,
         closeLabel: "Close envelope",
@@ -373,10 +377,14 @@
         titleScript: "निमंत्रण",
         greeting: "प्रिय परिवार एवं मित्रगण,",
         body: "आइए, हमारे जीवन के इस नए सफर की शुरुआत के साक्षी बनें। सात फेरों के इस पावन बंधन में आपका स्नेह और आशीर्वाद हमारे लिए अनमोल होगा।",
+        brideRole: "वधू",
         brideFull: "आयु० सोना गुप्ता",
         brideParents: "सुपुत्री: श्री ओम प्रकाश गुप्ता<br />एवं श्रीमती बसंती देवी",
+        brideCity: "हीरापुर, धनबाद",
+        groomRole: "वर",
         groomFull: "चि० सुमित प्रकाश",
         groomParents: "सुपुत्र: श्री अशोक प्रकाश<br />एवं श्रीमती नीलू देवी",
+        groomCity: "बैरिया, डालटनगंज",
         closing: "सप्रेम,",
         signedBy: "दोनों परिवार",
         closeLabel: "लिफ़ाफ़ा बंद करें",
@@ -399,12 +407,12 @@
       const groomRole = document.getElementById("groom-role-tag");
       const brideCity = document.getElementById("bride-city-tag");
       const groomCity = document.getElementById("groom-city-tag");
-      const divAmp = document.getElementById("family-divider-amp");
 
-      [ganeshBanner, brideRole, groomRole, brideCity, groomCity].forEach((el) => {
-        if (el) el.classList.toggle("hidden", !isHi);
-      });
-      if (divAmp) divAmp.textContent = isHi ? "S & S" : "&";
+      if (ganeshBanner) ganeshBanner.classList.toggle("hidden", !isHi);
+      if (brideRole) brideRole.textContent = d.brideRole;
+      if (groomRole) groomRole.textContent = d.groomRole;
+      if (brideCity) brideCity.textContent = d.brideCity;
+      if (groomCity) groomCity.textContent = d.groomCity;
 
       const setBind = (sel, val, html = false) => {
         const el = letter && letter.querySelector(sel);
@@ -432,6 +440,7 @@
     shell.querySelectorAll(".letter-lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => setInviteLang(btn.dataset.invLang));
     });
+    setInviteLang("en");
 
     openBtn.addEventListener("click", () => {
       shell.classList.add("is-opened");
