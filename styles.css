@@ -999,12 +999,131 @@ body:not(.locked) .hero-photo {
   width: 100%;
   border: 1px solid rgba(184, 136, 70, 0.42);
   border-radius: 160px 160px 16px 16px;
-  padding: 66px 20px 26px;
+  padding: 46px 20px 26px;
   text-align: center;
   background: rgba(255, 252, 248, 0.9);
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+/* Invitation-only EN | हिन्दी Switcher Pill */
+.letter-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  margin-bottom: 16px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(244, 232, 249, 0.72);
+  border: 1px solid rgba(184, 136, 70, 0.4);
+  box-shadow: 0 4px 12px -6px rgba(78, 21, 55, 0.25);
+}
+
+.letter-lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--plum-deep);
+  font-family: var(--font-deva-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.25s var(--ease-silk), color 0.25s var(--ease-silk), box-shadow 0.25s var(--ease-silk);
+}
+
+.letter-lang-btn[data-inv-lang="en"] {
+  font-family: var(--font-sans);
+  letter-spacing: 0.06em;
+}
+
+.letter-lang-btn.is-active {
+  background: linear-gradient(135deg, #8b3167 0%, #6d244e 100%);
+  color: #fff;
+  box-shadow: 0 3px 10px -3px rgba(109, 36, 78, 0.5);
+}
+
+/* Royal heirloom Devanagari typography strictly inside the invitation section */
+.invitation-section.is-inv-hi #inv-title-sans {
+  font-family: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
+  font-style: normal;
+  font-size: clamp(1.28rem, 5vw, 1.56rem);
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.invitation-section.is-inv-hi #inv-title-script {
+  font-family: "Rozha One", "Noto Serif Devanagari", serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 7.6vw, 2.3rem);
+  letter-spacing: 0.01em;
+  color: var(--plum-mid);
+}
+
+.invitation-letter.is-hi .letter-greeting {
+  font-family: "Rozha One", "Noto Serif Devanagari", serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.5rem;
+  letter-spacing: 0.015em;
+  line-height: 1.42;
+  color: var(--plum);
+  margin-bottom: 14px;
+}
+
+.invitation-letter.is-hi .letter-body {
+  font-family: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
+  font-style: normal;
+  font-size: 1.01rem;
+  line-height: 1.78;
+  color: var(--text-main);
+  max-width: 344px;
+}
+
+.invitation-letter.is-hi .family-couple-name {
+  font-family: "Rozha One", "Noto Serif Devanagari", serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.24rem;
+  letter-spacing: 0.01em;
+  color: var(--plum-deep);
+  margin-bottom: 4px;
+}
+
+.invitation-letter.is-hi .family-parents {
+  font-family: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
+  font-style: italic;
+  font-size: 0.84rem;
+  line-height: 1.58;
+  color: var(--text-muted);
+}
+
+.invitation-letter.is-hi .letter-closing {
+  font-family: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--text-muted);
+}
+
+.invitation-letter.is-hi .letter-signed {
+  font-family: "Rozha One", "Noto Serif Devanagari", serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.52rem;
+  letter-spacing: 0.015em;
+  color: var(--plum-deep);
+  margin-top: 2px;
+}
+
+.invitation-letter.is-hi .card-replay-link {
+  font-family: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
+  font-style: normal;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
 }
 
 .letter-corner {

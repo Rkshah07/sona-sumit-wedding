@@ -347,10 +347,77 @@
    * 5. OUR INVITATION — ARCHED BOW -> HEART-CUTOUT POCKET REVEAL
    * ─────────────────────────────────────────────────────────────── */
   function setupInvitationLetter() {
+    const section = document.getElementById("invitation");
+    const letter = document.getElementById("invitation-letter");
     const shell = document.getElementById("invitation-card-shell");
     const openBtn = document.getElementById("open-letter-btn");
     const resealBtn = document.getElementById("reseal-card-btn");
     if (!shell || !openBtn) return;
+
+    const copy = {
+      en: {
+        titleSans: "Our",
+        titleScript: "invitation",
+        greeting: CFG.invitation.greeting,
+        body: CFG.invitation.body,
+        brideFull: CFG.couple.brideFull,
+        brideParents: CFG.couple.brideParents,
+        groomFull: CFG.couple.groomFull,
+        groomParents: CFG.couple.groomParents,
+        closing: CFG.invitation.closing,
+        signedBy: CFG.invitation.signedBy,
+        closeLabel: "Close envelope",
+      },
+      hi: {
+        titleSans: "हमारा",
+        titleScript: "निमंत्रण",
+        greeting: "प्रिय परिवार एवं मित्रगण,",
+        body: "आइए, हमारे जीवन के इस नए सफर की शुरुआत के साक्षी बनें। सात फेरों के इस पावन बंधन में आपका स्नेह और आशीर्वाद हमारे लिए अनमोल होगा।",
+        brideFull: "सोना गुप्ता",
+        brideParents: "सुपुत्री: बसंती देवी एवं ओम प्रकाश गुप्ता",
+        groomFull: "सुमित प्रकाश",
+        groomParents: "सुपुत्र: नीलू देवी एवं अशोक प्रकाश",
+        closing: "सप्रेम,",
+        signedBy: "दोनों परिवार",
+        closeLabel: "लिफ़ाफ़ा बंद करें",
+      },
+    };
+
+    function setInviteLang(lang) {
+      const isHi = lang === "hi";
+      const d = isHi ? copy.hi : copy.en;
+      if (section) section.classList.toggle("is-inv-hi", isHi);
+      if (letter) letter.classList.toggle("is-hi", isHi);
+
+      const tSans = document.getElementById("inv-title-sans");
+      const tScript = document.getElementById("inv-title-script");
+      if (tSans) tSans.textContent = d.titleSans;
+      if (tScript) tScript.textContent = d.titleScript;
+
+      const setBind = (sel, val) => {
+        const el = letter && letter.querySelector(sel);
+        if (el) el.textContent = val;
+      };
+      setBind('[data-bind="invitation.greeting"]', d.greeting);
+      setBind('[data-bind="invitation.body"]', d.body);
+      setBind('[data-bind="couple.brideFull"]', d.brideFull);
+      setBind('[data-bind="couple.brideParents"]', d.brideParents);
+      setBind('[data-bind="couple.groomFull"]', d.groomFull);
+      setBind('[data-bind="couple.groomParents"]', d.groomParents);
+      setBind('[data-bind="invitation.closing"]', d.closing);
+      setBind('[data-bind="invitation.signedBy"]', d.signedBy);
+      if (resealBtn) resealBtn.textContent = d.closeLabel;
+
+      shell.querySelectorAll(".letter-lang-btn").forEach((btn) => {
+        const active = btn.dataset.invLang === lang;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+    }
+
+    shell.querySelectorAll(".letter-lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setInviteLang(btn.dataset.invLang));
+    });
 
     openBtn.addEventListener("click", () => {
       shell.classList.add("is-opened");

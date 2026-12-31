@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Great+Vibes&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Great+Vibes&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap"
     rel="stylesheet"
   />
 
@@ -321,17 +321,21 @@
       <!-- 3. OUR INVITATION (Interactive Wax-Seal Reveal Letter) -->
       <section class="section invitation-section" id="invitation">
         <div class="section-heading reveal-up">
-          <h2 class="section-title">
-            <span class="title-sans">Our</span>
-            <span class="title-script">invitation</span>
+          <h2 class="section-title" id="invitation-section-title">
+            <span class="title-sans" id="inv-title-sans">Our</span>
+            <span class="title-script" id="inv-title-script">invitation</span>
           </h2>
           <div class="title-flourish" aria-hidden="true"></div>
         </div>
 
         <div class="invitation-card-shell reveal-up" id="invitation-card-shell">
           <!-- Arched Warm Cream Letter Inside -->
-          <div class="invitation-letter">
+          <div class="invitation-letter" id="invitation-letter">
             <div class="letter-inner-border">
+              <div class="letter-lang-switch" role="group" aria-label="Invitation language">
+                <button type="button" class="letter-lang-btn is-active" data-inv-lang="en" aria-pressed="true">EN</button>
+                <button type="button" class="letter-lang-btn" data-inv-lang="hi" aria-pressed="false">हिन्दी</button>
+              </div>
               <p class="letter-greeting" data-bind="invitation.greeting">Dear family and friends,</p>
               <p class="letter-body" data-bind="invitation.body">
                 Come celebrate the beginning of our forever with us. We would be truly honoured to have your love and blessings as we take our seven steps together.
