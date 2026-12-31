@@ -53,6 +53,7 @@ body {
   min-height: 100svh;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  font-variant-numeric: lining-nums;
 }
 
 body.locked {
@@ -2151,7 +2152,7 @@ body:not(.locked) .hero-photo {
   font-weight: 700;
   line-height: 1;
   color: var(--plum-deep);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
   display: inline-block;
   transition: transform 0.25s var(--ease-silk), color 0.25s ease;
 }
@@ -2913,10 +2914,11 @@ body:not(.locked) .hero-photo {
 
 .contact-phone {
   display: inline-block;
-  font-family: var(--font-serif);
-  font-size: 1.24rem;
-  font-weight: 700;
+  font-family: var(--font-sans);
+  font-size: 1.08rem;
+  font-weight: 600;
   letter-spacing: 0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--plum-deep);
   text-decoration: none;
   margin-bottom: 6px;
