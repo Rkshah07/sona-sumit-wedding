@@ -1286,11 +1286,12 @@
       fig.className = "reel-slide" + (idx === 0 ? " is-active" : "");
       fig.innerHTML = `
         <div class="reel-frame">
+          <div class="reel-photo-bg" style="background-image: url('${item.image}');" aria-hidden="true"></div>
           <img
             src="${item.image}"
             alt="${item.alt || item.caption}"
-            class="reel-photo"
-            style="object-position: ${item.objectPosition || "center 20%"};"
+            class="reel-photo${item.fit === "contain" ? " is-contain" : ""}"
+            style="object-position: ${item.objectPosition || "center center"};"
             loading="lazy"
           />
         </div>
