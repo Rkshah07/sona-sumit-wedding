@@ -402,13 +402,11 @@
       if (tSans) tSans.textContent = d.titleSans;
       if (tScript) tScript.textContent = d.titleScript;
 
-      const ganeshBanner = document.getElementById("letter-ganesh-banner");
       const brideRole = document.getElementById("bride-role-tag");
       const groomRole = document.getElementById("groom-role-tag");
       const brideCity = document.getElementById("bride-city-tag");
       const groomCity = document.getElementById("groom-city-tag");
 
-      if (ganeshBanner) ganeshBanner.classList.toggle("hidden", !isHi);
       if (brideRole) brideRole.textContent = d.brideRole;
       if (groomRole) groomRole.textContent = d.groomRole;
       if (brideCity) brideCity.textContent = d.brideCity;
