@@ -2907,12 +2907,12 @@ body:not(.locked) .hero-photo {
 
 .venue-arch-img-wrap {
   position: relative;
-  border-radius: 170px 170px 18px 18px;
+  border-radius: 120px 120px 18px 18px;
   overflow: hidden;
   border: 1px solid var(--gold-hairline);
   box-shadow: var(--shadow-card);
-  aspect-ratio: 4 / 3.1;
-  background: #e9d9f0;
+  aspect-ratio: 4 / 3.65;
+  background: #d8e5f2;
   margin-bottom: 16px;
 }
 
@@ -2920,12 +2920,13 @@ body:not(.locked) .hero-photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
 }
 
 .venue-pin {
   position: absolute;
-  top: 46%;
-  left: 50%;
+  top: 56%;
+  left: 55%;
   transform: translate(-50%, -100%);
   animation: pinBounce 2.6s ease-in-out infinite;
 }

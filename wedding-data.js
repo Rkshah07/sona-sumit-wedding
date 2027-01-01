@@ -201,7 +201,7 @@ window.WEDDING_CONFIG = {
   venueSection: {
     headingPrefix: "Meet us in",
     headingAccent: "Dhanbad",
-    illustration: "assets/venue-illustration.jpg",
+    illustration: "assets/milano-day.jpg",
     note: "Join us with your family and blessings at Milano Hotel & Banquet for Haldi & Wedding, and at Etwari Nagar, Telipara, Hirapur for all other celebrations.",
   },
 
