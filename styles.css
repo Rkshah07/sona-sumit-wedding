@@ -2907,11 +2907,11 @@ body:not(.locked) .hero-photo {
 
 .venue-arch-img-wrap {
   position: relative;
-  border-radius: 120px 120px 18px 18px;
+  border-radius: 86px 86px 18px 18px;
   overflow: hidden;
   border: 1px solid var(--gold-hairline);
   box-shadow: var(--shadow-card);
-  aspect-ratio: 4 / 3.65;
+  aspect-ratio: 1 / 1;
   background: #d8e5f2;
   margin-bottom: 16px;
 }
@@ -2925,7 +2925,7 @@ body:not(.locked) .hero-photo {
 
 .venue-pin {
   position: absolute;
-  top: 56%;
+  top: 52%;
   left: 55%;
   transform: translate(-50%, -100%);
   animation: pinBounce 2.6s ease-in-out infinite;
